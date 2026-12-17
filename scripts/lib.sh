@@ -17,7 +17,7 @@ fail() { printf 'FAILED: %s\n' "$*" >&2; exit 1; }
 wait_ready() { # up to 2 minutes; asks the app itself, so it also proves that the database answers
   local port; port=$(setting APP_PORT 8000)
   for _ in $(seq 1 "${WAIT_TRIES:-60}"); do
-    curl -fsS -m 3 "http://localhost:$port/api/health/ready" > /dev/null 2>&1 && return 0
+    curl -fsS -m 3 "http://localhost:$port/api/health/ready" 2> /dev/null | grep -qxF '{"status":"ok"}' && return 0 # another site on this port may also answer 200
     sleep 2
   done
   return 1

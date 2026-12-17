@@ -93,7 +93,7 @@ Create your account on the site. Then set `ALLOW_REGISTRATION=false`, unless you
 
 ### If the server already has a web server
 
-Only one program can use ports 80 and 443. See who does: `sudo ss -ltnp | grep -E ':80 |:443 '`. If the answer is not empty, do not start our Caddy. Use these lines in `.env` instead, with a port that is free:
+Only one program can use ports 80 and 443. See who does: `sudo ss -ltnp | grep -E ':80 |:443 '`. If the answer is not empty, do not start our Caddy. Use these lines in `.env` instead, with a port that is free. `curl -I localhost:8010` must say "refused"; if something answers, choose another number:
 
 ```bash
 COMPOSE_FILE=compose.yml:compose.shared.yml
