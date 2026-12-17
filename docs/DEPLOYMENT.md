@@ -91,6 +91,26 @@ docker compose ps
 
 Create your account on the site. Then set `ALLOW_REGISTRATION=false`, unless you want other people to sign up, and run `docker compose up -d app`.
 
+### If the server already has a web server
+
+Only one program can use ports 80 and 443. See who does: `sudo ss -ltnp | grep -E ':80 |:443 '`. If the answer is not empty, do not start our Caddy. Use these lines in `.env` instead, with a port that is free:
+
+```bash
+COMPOSE_FILE=compose.yml:compose.shared.yml
+APP_PORT=8010
+```
+
+With Nginx on the server, after `scripts/deploy.sh`:
+
+```bash
+sed -e 's/course.example.com/YOUR-DOMAIN/' -e 's/:8000/:8010/' deploy/nginx-site.conf | sudo tee /etc/nginx/sites-available/course
+sudo ln -s /etc/nginx/sites-available/course /etc/nginx/sites-enabled/course
+sudo nginx -t && sudo systemctl reload nginx      # -t first: a mistake would stop your other sites too
+sudo certbot --nginx -d YOUR-DOMAIN
+```
+
+**Cloudflare:** set the record to "DNS only" (grey cloud) for a name with two levels, such as `course.api.example.com`. The free certificate at Cloudflare covers `*.example.com`, not deeper names.
+
 ## 6. Check from outside
 
 From **another** computer:

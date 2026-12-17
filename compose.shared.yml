@@ -1,0 +1,22 @@
+# For a server where another web server already uses ports 80 and 443.
+# No proxy here: the existing one passes requests to 127.0.0.1:APP_PORT.
+# In .env on the server: COMPOSE_FILE=compose.yml:compose.shared.yml
+
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+services:
+  app:
+    <<: *logging
+    environment:
+      ENVIRONMENT: production
+      # Believe the client address from the proxy. The port is open on this machine only.
+      FORWARDED_ALLOW_IPS: "*"
+  migrate:
+    <<: *logging
+    environment:
+      ENVIRONMENT: production
+  db:
+    <<: *logging
