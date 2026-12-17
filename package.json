@@ -1,0 +1,1 @@
+{ "type": "module", "private": true, "description": "Only tells Node that web/js uses ES modules. There is no build step and nothing to install." }

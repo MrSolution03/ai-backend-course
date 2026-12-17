@@ -1,0 +1,9 @@
+id: security
+title: Security and identity
+summary: Think like an attacker, store passwords safely, and make sure each person sees only their own data.
+requires: [fastapi, data, testing]
+outcomes:
+  - List threats for a system and choose where to spend effort
+  - Implement sign-in with a modern password hash and revocable sessions
+  - Enforce access per user, and prove it with tests
+completion: With two test accounts, you tried to read and change the other one's data in every endpoint, and you have a test for each attempt.

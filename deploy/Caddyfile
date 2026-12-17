@@ -1,0 +1,9 @@
+# Caddy gets and renews the certificate by itself. The domain must point to this server,
+# and ports 80 and 443 must be open.
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 300KB
+	}
+	reverse_proxy app:8000
+}

@@ -1,0 +1,80 @@
+name: checks
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      db:
+        image: postgres:18
+        env:
+          POSTGRES_USER: course
+          POSTGRES_PASSWORD: course
+          POSTGRES_DB: course_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U course -d course_test" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install --require-hashes -r requirements.lock
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+      - run: node --test tests/completion.test.mjs
+      - run: docker build .
+
+  # The real containers: start, save, back up, verify, restore, and go through the proxy.
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Settings with throw-away passwords
+        run: |
+          sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 16)/" .env.example
+          sed -i "s/^COURSE_DB_PASSWORD=.*/COURSE_DB_PASSWORD=$(openssl rand -hex 16)/" .env.example
+          cp .env.example .env
+      - name: Start
+        run: |
+          docker compose build app
+          docker compose up -d
+          . scripts/lib.sh
+          wait_ready
+          docker compose exec -T app python -m app.cli seed-demo
+          curl -fsS http://localhost:8000/content.json | grep -q '"modules"'
+          test "$(curl -fsS -o /dev/null -w '%{content_type}' http://localhost:8000/vendor/pyodide/pyodide.asm.wasm)" = application/wasm
+      - name: Data survives new containers
+        run: |
+          docker compose down
+          docker compose up -d
+          . scripts/lib.sh
+          wait_ready
+          test "$(sql -d course -c 'SELECT count(*) FROM lesson_progress')" = 5
+      - name: Backup, check and restore
+        run: |
+          scripts/backup.sh
+          scripts/verify_restore.sh
+          . scripts/lib.sh
+          sql -d course -c 'DELETE FROM lesson_progress'
+          echo restore | scripts/restore.sh backups/*.dump
+          test "$(sql -d course -c 'SELECT count(*) FROM lesson_progress')" = 5
+      - name: Production settings behind the proxy
+        run: |
+          printf '%s\n' COMPOSE_FILE=compose.yml:compose.prod.yml SITE_DOMAIN=localhost ALLOWED_HOSTS=localhost >> .env
+          docker compose up -d
+          . scripts/lib.sh
+          wait_ready
+          curl -fsSk --retry 10 --retry-delay 2 --retry-all-errors https://localhost/api/health/ready
+          test "$(curl -sk -o /dev/null -w '%{http_code}' https://localhost/docs)" = 404
+          ! docker compose exec -T app python -m app.cli seed-demo
+      - name: Logs
+        if: failure()
+        run: docker compose ps -a; docker compose logs --tail 80

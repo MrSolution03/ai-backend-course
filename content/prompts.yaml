@@ -1,0 +1,174 @@
+- id: clarify
+  title: Clarify requirements first
+  when: You have an idea, and you feel like starting to code.
+  template: |
+    I want to build: [one sentence]
+    Users: [who, how many]
+    What I know: [facts]
+    What I do not want: [non-goals]
+    Limits: [time, money, server, skills]
+
+    Do not design or code anything yet.
+    Ask me at most [5] questions whose answers would change the design.
+    For each: what would change, and what you will assume if I do not answer.
+    Mark the questions that only my users can answer.
+  example: |
+    I want to build: an API where members of a workshop borrow tools.
+    Users: 80 members, 1 volunteer at the desk
+    What I know: a loan lasts 14 days, 3 loans at most
+    What I do not want: payments, a mobile app
+    Limits: 6 hours per week, one small server
+
+    Do not design or code anything yet.
+    Ask me at most 5 questions whose answers would change the design.
+    For each: what would change, and what you will assume if I do not answer.
+    Mark the questions that only my users can answer.
+  weak: '"Write requirements for a tool-lending app." You get a long list that fits any app and none.'
+  verify:
+    - A real user answered the questions marked for them
+    - Every assumption is confirmed or corrected in writing
+    - Nothing was added that nobody asked for
+- id: explain
+  title: Explain, do not solve
+  when: You want to understand something, and the exercise should stay yours.
+  template: |
+    I am learning [topic]. I know [what you already understand].
+    Explain [one concept] using a NEW example, not my exercise.
+    At most [6] sentences. Define every new word.
+    Then ask me one question that shows whether I understood. Do not answer it.
+
+    Do not write a solution to my exercise, even if it would be easy.
+    If you simplify something, say what you left out.
+  example: |
+    I am learning SQL joins. I know SELECT and WHERE.
+    Explain the difference between JOIN and LEFT JOIN using a NEW example, not my exercise.
+    At most 6 sentences. Define every new word.
+    Then ask me one question that shows whether I understood. Do not answer it.
+
+    Do not write a solution to my exercise, even if it would be easy.
+    If you simplify something, say what you left out.
+  weak: '"Explain joins and solve this." You will read the solution first, and the explanation never.'
+  verify:
+    - I can explain it aloud without looking
+    - I tried the example, with one change of my own
+    - I checked the claim in the official documentation
+- id: test-cases
+  title: Test cases from requirements
+  when: You have a rule, and no code yet. Or you have code you do not trust.
+  template: |
+    Requirement, word for word:
+    "[paste the rule]"
+
+    Make a table of test cases: input, expected result, and the words of the
+    requirement that each case checks.
+    Include: the normal case, each boundary (on it, before it, after it),
+    everything that must be refused, and empty, zero and repeated input.
+    Do not write code, and do not assume an implementation.
+    List what the requirement leaves open.
+  example: |
+    Requirement, word for word:
+    "A loan is late when more than 14 days have passed. A late member cannot borrow."
+
+    Make a table of test cases: input, expected result, and the words of the
+    requirement that each case checks.
+    Include: the normal case, each boundary (on it, before it, after it),
+    everything that must be refused, and empty, zero and repeated input.
+    Do not write code, and do not assume an implementation.
+    List what the requirement leaves open.
+  weak: '"Write tests for this function." The tests will repeat what the code does, including its bugs.'
+  verify:
+    - I worked out each expected result from the rule
+    - I can name the bug that each case would catch
+    - I broke the code, and a test failed
+- id: review-diff
+  title: Review a diff
+  when: A change is ready, written by you or by an assistant.
+  template: |
+    Review this diff. Purpose of the change: [one sentence]
+    What must not change: [behaviour, interface]
+    [paste the output of git diff, without secrets]
+
+    Report findings only, most serious first, in three groups:
+    correctness, security, maintainability.
+    For each: the line, an input or situation that shows the problem,
+    and how sure you are.
+    Look at the REMOVED lines first.
+    If something depends on code you cannot see, say which.
+    Do not rewrite the code. If you find nothing in a group, say so.
+  example: |
+    Review this diff. Purpose of the change: answer 404 for an unknown tool
+    What must not change: a tool on loan still answers 409
+    [12 lines of git diff]
+
+    Report findings only, most serious first, in three groups:
+    correctness, security, maintainability.
+    For each: the line, an input or situation that shows the problem,
+    and how sure you are.
+    Look at the REMOVED lines first.
+    If something depends on code you cannot see, say which.
+    Do not rewrite the code. If you find nothing in a group, say so.
+  weak: '"Is this code good?" The answer is usually yes, with three remarks about names.'
+  verify:
+    - I reproduced each finding before I changed anything
+    - I read the diff myself, with the removed lines first
+    - '"No findings" did not replace my own review'
+- id: debug
+  title: Debug from evidence
+  when: Something fails, and you can make it fail again.
+  template: |
+    Help me find the CAUSE. Do not propose a fix yet.
+
+    Smallest code that still fails: [paste, complete]
+    Versions: [Python, libraries]
+    Command or request: [exactly]
+    Expected: [result]
+    Observed: [complete error or output]
+    Already excluded: [what you tried, and what you saw]
+
+    Give the two most likely causes. For each, one experiment that could
+    prove it WRONG, and what I would see.
+  example: |
+    Help me find the CAUSE. Do not propose a fix yet.
+
+    Smallest code that still fails: [9 lines]
+    Versions: Python 3.13, psycopg 3.2
+    Command or request: python add_tool.py
+    Expected: one new row in tools
+    Observed: no error, and the table stays empty
+    Already excluded: wrong database. SELECT current_database() gives toolshed
+
+    Give the two most likely causes. For each, one experiment that could
+    prove it WRONG, and what I would see.
+  weak: '"It does not work, here is my project." You get a fix for a problem you may not have.'
+  verify:
+    - I ran the experiment before I accepted the cause
+    - The fix removes the cause and not only the message
+    - The failing case is now a test
+- id: compare
+  title: Compare options and write down the cost
+  when: You must choose a library, a design or a service.
+  template: |
+    Decision: [what you must choose]
+    My limits: [size, time, skills, budget, server]
+    Options: [A], [B], [C], and "do nothing"
+
+    Table: what can go wrong, effort to run and update, what I must learn,
+    how hard it is to change later.
+    For each option, name the fact that would make it the WRONG choice.
+    Mark statements you are unsure about or that may have changed recently.
+    Do not recommend one.
+  example: |
+    Decision: how to send reminder emails
+    My limits: 80 members, one small server, one maintainer
+    Options: during the request, a table plus a loop, a message queue, and "do nothing"
+
+    Table: what can go wrong, effort to run and update, what I must learn,
+    how hard it is to change later.
+    For each option, name the fact that would make it the WRONG choice.
+    Mark statements you are unsure about or that may have changed recently.
+    Do not recommend one.
+  weak: '"What is the best queue?" The answer describes what is popular, and not your 80 members.'
+  verify:
+    - I checked the most important claim in official documentation
+    - I wrote the decision record in my own words
+    - The record names what I lose, and when I would change my mind

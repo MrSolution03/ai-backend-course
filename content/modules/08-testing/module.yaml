@@ -1,0 +1,9 @@
+id: testing
+title: Testing and quality
+summary: Turn "I think it works" into evidence you can repeat. Unit tests, API tests, CI and review.
+requires: [fastapi, data]
+outcomes:
+  - Write tests from requirements, including boundaries and failures
+  - Test an API with its own database, without touching real data
+  - Use tests and review to judge AI-written changes
+completion: You deliberately broke your toolshed API in three ways, and your tests noticed all three.

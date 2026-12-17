@@ -1,0 +1,20 @@
+{
+  "lessons": [
+    {"lesson_id": "ai-loop", "days_ago": 9, "completed": true, "exercise_passed": true, "hints_used": 1, "quiz_answers": [1, 2], "rubric_checks": [0, 1, 2],
+     "explanation": "Frame the problem, ask a bounded question, read every line, test it, then decide. I would regret skipping the test most, because the wrong answer looked just as tidy as a right one.",
+     "note": "Sample note: expected values come from the rule, never from the code."},
+    {"lesson_id": "ai-context", "days_ago": 8, "completed": true, "exercise_passed": true, "hints_used": 0, "quiz_answers": [1, 2], "rubric_checks": [0, 1, 2],
+     "explanation": "Goal: searching drill also finds Hammer Drill. Context: one filter function. Constraint: same function name. Evidence: a test with capital letters that fails today.",
+     "bookmarked": true},
+    {"lesson_id": "ai-privacy", "days_ago": 6, "completed": true, "exercise_passed": true, "hints_used": 2, "quiz_answers": [1, 1], "rubric_checks": [0, 1, 2],
+     "explanation": "I never share passwords, keys or real people's data. If something leaks I change it the same day. An agent may run tests, but must ask before it installs or deletes anything."},
+    {"lesson_id": "py-values", "days_ago": 3, "completed": true, "exercise_passed": true, "hints_used": 0, "quiz_answers": [1, 0], "rubric_checks": [0, 1, 2],
+     "explanation": "One equals sign gives a name to a value, two ask whether values are equal. The text 3 and the number 3 are never equal, so a form value must be converted first."},
+    {"lesson_id": "py-collections", "days_ago": 1, "completed": false, "exercise_passed": true, "hints_used": 2, "quiz_answers": [1], "revisit": true,
+     "note": "Sample note: two names can point to the same list. Look at the simulation again."}
+  ],
+  "milestones": [
+    {"milestone_id": "cap-brief", "days_ago": 1, "completed": false, "criteria_checks": [1],
+     "evidence": "Sample: three non-goals are written down. The server is not ready yet."}
+  ]
+}

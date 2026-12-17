@@ -1,0 +1,9 @@
+id: ai-engineering
+title: Engineering with AI
+summary: Use ChatGPT and Codex as tools you supervise. Learn the loop you will repeat in every later module.
+requires: []
+outcomes:
+  - Turn a vague idea into a bounded request with context and constraints
+  - Check an AI answer against evidence instead of against how confident it sounds
+  - Keep secrets and personal data out of prompts
+completion: You have rejected at least one plausible but wrong AI answer, and you can say what evidence made you reject it.

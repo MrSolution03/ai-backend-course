@@ -1,0 +1,9 @@
+id: design
+title: Software design fundamentals
+summary: Decide what to build before how to build it. Requirements, boundaries and tradeoffs, written down.
+requires: [maintainable-python]
+outcomes:
+  - Write requirements that a test could prove wrong
+  - Split a system into parts with one reason to change
+  - Record a decision together with its cost
+completion: You can draw your system as boxes and arrows, and defend one decision by naming what it costs.

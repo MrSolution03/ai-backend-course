@@ -1,0 +1,46 @@
+# Added on the server: a public proxy with HTTPS, log limits, production settings.
+# In .env on the server: COMPOSE_FILE=compose.yml:compose.prod.yml
+
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+services:
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    <<: *logging
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data # certificates
+      - caddy-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+
+  app:
+    <<: *logging
+    environment:
+      ENVIRONMENT: production
+      # Believe the client address that Caddy passes on. Safe because only Caddy
+      # and this machine itself can reach the app.
+      FORWARDED_ALLOW_IPS: "*"
+
+  migrate:
+    <<: *logging
+    environment:
+      ENVIRONMENT: production
+
+  db:
+    <<: *logging
+
+volumes:
+  caddy-data:
+  caddy-config:

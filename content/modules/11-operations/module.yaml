@@ -1,0 +1,9 @@
+id: operations
+title: Docker and VPS operations
+summary: Package the service, run it on your own server, and be able to bring it back after a disaster.
+requires: [production, security]
+outcomes:
+  - Package and run the service and its database with Docker Compose
+  - Deploy to a server you control, with TLS, a firewall and a way back
+  - Make backups and prove that they can be restored
+completion: You deleted your test database on purpose, restored it from a backup on another machine or volume, and wrote down how long it took.

@@ -1,0 +1,256 @@
+title: Personal task management API
+intro: |
+  You build one complete service, alone, from an empty folder to a server you operate. It grows in eight milestones. Each one ends with something that works and with evidence that another person could check.
+
+  There is no finished solution to download. The source code of this website is a working example of many parts, such as sessions, migrations, tests, Compose and restore scripts. Read it, compare, and then write your own.
+brief: |
+  **For whom:** one person, or a few people, who keep track of their own projects and tasks.
+
+  **They can** create an account and sign in, create projects, add tasks with a title, a status (`todo`, `doing`, `done`) and an optional due date, filter and page through tasks, and delete what they no longer need.
+
+  **Acceptance criteria**
+
+  - A user sees and changes only their own projects and tasks. For others, the API answers 404.
+  - `GET /tasks` can filter by status, by project and by "due before", and returns pages of at most 100.
+  - Every error has the same JSON shape, with a message and a stable code.
+  - Data survives a restart, a new deployment, and the loss of the server, with at most one day of data lost.
+
+  ```text
+  client --HTTPS--> proxy --> API (routes / rules / repository) --> PostgreSQL --> nightly dump --> other place
+  ```
+
+  ```text
+  users 1---* projects 1---* tasks
+  users 1---* sessions
+  ```
+non_goals:
+  - Shared projects, teams or comments
+  - A web or mobile interface. The page at `/docs` in development and a script are enough
+  - File uploads, notifications, calendars
+  - Several servers or automatic scaling
+milestones:
+  - id: cap-brief
+    title: Brief and first deployment
+    hours: 6
+    goal: Agree with yourself on what you build, and put an almost empty app on the internet.
+    after: [design, operations]
+    tasks:
+      - Write `docs/brief.md` with your users, requirements, constraints and non-goals
+      - Draw the system with its arrows, and write what happens when each arrow fails
+      - Write your first decision record, with an alternative and a cost
+      - Create a FastAPI app with only a health check, with one test and a CI run
+      - Deploy it to your VPS behind a proxy with HTTPS
+    criteria:
+      - Every requirement in the brief could be proved wrong by a test
+      - There are at least three non-goals
+      - The health check answers over HTTPS from a device outside your network
+      - A port scan from another machine shows only the ports you expect
+    ai:
+      - "Let it ask you questions about the brief. Use the pattern *Clarify requirements first*"
+      - Do not let it write the brief. It does not know your users
+      - Ask it to find steps in your deployment plan that could lock you out
+    review:
+      - Could a stranger build something different from the same brief? Make that sentence more precise
+      - Are there secrets in the Git history?
+      - Do you know how to reach the server when SSH does not work?
+    evidence: Paste the address or the output of `curl -I`, the result of your port scan, and the one decision you were least sure about.
+    hints:
+      - If deployment takes longer than building, that is normal the first time. That is why it comes first.
+      - Use a staging or test mode of your certificate provider while you experiment, so that you do not reach its limits.
+    detail: |
+      Deployment comes first on purpose. An empty app has no data to lose, so you can learn the server without fear.
+  - id: cap-api
+    title: API design and data model
+    hours: 6
+    goal: Decide the contract and the tables before you write the endpoints.
+    after: [http, data]
+    tasks:
+      - List all endpoints with method, path, input, output and error codes
+      - Decide for each `POST` what happens when the request arrives twice
+      - Design the tables with constraints, and write what must never be true
+      - Choose the shape of your errors and of your pages
+      - Write the first Alembic migration and test upgrade and downgrade
+    criteria:
+      - Every acceptance criterion in the brief belongs to at least one endpoint
+      - The database refuses a task without a project and an unknown status
+      - The migration runs on an empty database and can be undone
+      - There is an index for each query that lists tasks, or a written reason why not
+    ai:
+      - Give it only the list of endpoints and let it guess what they do
+      - Ask it to attack your schema with `INSERT` statements, and run them
+      - Compare two options for the storage of the status, and decide yourself
+    review:
+      - Can the status get a new value later without pain?
+      - What happens to the tasks when a project is deleted? Is that what the user expects?
+      - Are times stored with a time zone?
+    evidence: Paste your endpoint table, and two statements that your database refused with the error messages.
+    hints:
+      - A `CHECK` constraint on a text column is easier to change than a PostgreSQL enum type. Both are acceptable.
+      - "`TIMESTAMPTZ` stores a moment in time. `DATE` fits a due date better, because a due date is a day and not a moment."
+  - id: cap-core
+    title: Projects and tasks
+    hours: 10
+    goal: The main features work from the request to the database, with tests.
+    after: [fastapi, testing]
+    tasks:
+      - Build projects from end to end, with route, rule, repository and tests
+      - Then build tasks, with filters and pages
+      - Use separate models for input and output, and refuse unknown fields
+      - Give every error the same shape
+      - Run the API tests against a real PostgreSQL test database
+    criteria:
+      - Create, read, change and delete work for projects and tasks
+      - Wrong input gives 422, unknown things 404, conflicts 409, all in the same shape
+      - Following the pages visits every task exactly once, also when a new task is added in between
+      - The tests run in CI and pass in random order
+    ai:
+      - Let it create test cases from your contract before you write the code
+      - Ask for one slice at a time, and review every diff
+      - When it writes code, write the tests yourself
+    review:
+      - Is there SQL in a route, or a status code in a rule?
+      - Is there a request that runs one query for each row?
+      - Break three things on purpose. Do the tests notice?
+    evidence: Paste the output of your test run, and describe three bugs you created on purpose and which tests caught them.
+    hints:
+      - Begin with the smallest list of tasks, without filters. Add one filter at a time, with its test.
+      - For stable pages, sort by a unique column such as the id, and continue after the last id.
+  - id: cap-identity
+    title: Accounts and access
+    hours: 10
+    goal: People can sign in, and everyone sees only their own data.
+    after: [security]
+    tasks:
+      - Register, sign in and sign out, with Argon2id and sessions you can revoke
+      - Connect every project to its owner, with a safe migration for existing rows
+      - Put the owner check into one shared place or into the query
+      - Limit sign-in attempts
+      - Write a matrix of endpoints and users, and a test for each cell
+    criteria:
+      - The database contains no readable password and no usable session token
+      - A second user gets 404 for every object of the first one, in every endpoint
+      - Lists and filters never show data of others, also with the project id of another user
+      - After signing out, the old cookie or token no longer works
+      - Too many wrong attempts give 429
+    ai:
+      - Let it fill the access matrix from your code, then compare it with your rules
+      - Ask for the ten most likely threats for this system, and rank them yourself
+      - Never paste real keys, tokens or password hashes
+    review:
+      - Can a user move a task into a project of somebody else?
+      - Does the answer to a wrong password show whether the account exists?
+      - Do the logs contain passwords, cookies or tokens?
+    evidence: Paste your matrix, and the name of the test that failed when you removed the owner check.
+    hints:
+      - The most forgotten case is creating a task with the `project_id` of another user.
+      - Test with two ordinary users. An administrator hides mistakes.
+    detail: |
+      For the existing projects without an owner, use "add, fill, switch, remove" from the lesson on migrations. It is good practice, even if your database is nearly empty.
+  - id: cap-containers
+    title: Compose and configuration
+    hours: 5
+    goal: One command starts everything on a new computer, and no secret is in Git.
+    after: [production, operations]
+    tasks:
+      - Write a Dockerfile that runs as an ordinary user
+      - Write a Compose file with health checks, a named volume and no public database port
+      - Read all settings from the environment, and stop at startup when one is wrong
+      - Run the migrations as a separate step before the app starts
+      - Write `.env.example` and explain every setting
+    criteria:
+      - A new clone starts with your README alone, without other help
+      - The app refuses to start without its required settings and names the missing one
+      - The data survives `docker compose down` followed by `up`
+      - "`git log -p` contains no secret"
+    ai:
+      - Let it explain your Compose file back to you, with a table of what is reachable from where
+      - Ask which settings depend on the version of the image, and check them on the official page
+    review:
+      - Which user runs the process in the container?
+      - Are the versions of the images fixed?
+      - What happens when the database starts more slowly than the app?
+    evidence: Describe how you tested the README on a new clone, and what was missing the first time.
+    hints:
+      - Ask a friend to follow the README while you stay silent. It is the best test there is.
+  - id: cap-observe
+    title: Logs, health and failure
+    hours: 5
+    goal: The service explains itself, and survives the failure of its database.
+    after: [production]
+    tasks:
+      - Write one JSON line per request with a request id, the status and the duration
+      - Separate the "live" and "ready" checks
+      - Add timeouts to every network call, including the database
+      - Set up a check from outside that informs you when the service is down
+      - Stop the database while the API is running, and observe
+    criteria:
+      - From a request id in a response, you can find all log lines of that request
+      - With a stopped database, the API answers quickly with 503, and recovers without a restart
+      - The logs contain no secrets and no unnecessary personal data
+      - The outside check reached you when you turned the service off
+    ai:
+      - Give it twenty log lines with invented data, and ask what can and cannot be concluded
+      - Let it list three failures for each arrow in your diagram
+    review:
+      - Would you know tomorrow why a request failed today?
+      - Does the health check cause a restart when only the database is slow?
+    evidence: Paste the log lines of one failed request, with invented data, and the time your service needed to recover.
+    hints:
+      - A connection pool that checks connections before use (`pool_pre_ping` in SQLAlchemy) helps with recovery.
+  - id: cap-operate
+    title: Release, backup and restore
+    hours: 8
+    goal: The complete service runs on your VPS, and you have brought it back from a backup.
+    after: [operations]
+    tasks:
+      - Write a deployment checklist and follow it for a real release
+      - Give each release a tag, and practise going back to the previous one
+      - Save the database every night, check the file, and copy it to another place
+      - Restore the newest copy on another machine or into an empty database, with a clock
+      - Write the runbook for site down, disk full, rollback and restore
+    criteria:
+      - A rollback to the previous release worked, with the current schema
+      - A backup is stored outside the server, and the server cannot delete old copies
+      - A restore was successful, and you compared the number of rows and the newest entries
+      - The runbook contains the date and the duration of the last restore test
+      - Somebody is alerted when a backup is missing
+    ai:
+      - Let it play the colleague at 3 a.m. who has only your runbook
+      - Ask it for weak points in your backup script, and test each claim
+      - Run every command on the server yourself
+    review:
+      - Are the secrets you need for a restore stored outside the server?
+      - What is lost in the worst case, in hours?
+      - Would the old version work with the new schema?
+    evidence: Paste the output of your restore check, how long it took, and one thing that was missing in the runbook.
+    hints:
+      - Restore into a new database with another name. Never practise over the real one.
+      - Test the alert by turning the backup job off for one night.
+    detail: |
+      A successful deployment is not proof that the server is secure. Check your own server: the open ports from outside, the users who can sign in, the pending updates, and the settings at your provider. Write down the date of the check.
+  - id: cap-review
+    title: Final review
+    hours: 5
+    goal: Explain the system without help, and be honest about its limits.
+    after: [capstone]
+    tasks:
+      - Write two pages about the architecture, with the diagram as it is now
+      - Name three tradeoffs, and what would make you decide differently
+      - Write down the known limits and risks you accept
+      - Explain one request, from the client to the database and back, aloud and without notes
+      - Write what you would improve next, in order, with reasons
+    criteria:
+      - The diagram fits the system that is really running
+      - For each tradeoff, you name something you lost
+      - You can explain every file in the project, including generated code
+      - The list of limits contains at least one that makes you uncomfortable
+    ai:
+      - "Let it interview you: one question at a time, with critical follow-up questions"
+      - Do not let it write your answers. The purpose is to find what you cannot explain yet
+    review:
+      - Where did you trust an assistant too quickly? What did it cost?
+      - Which test saved you?
+      - Which part would you not want to maintain for five years?
+    evidence: Write the tradeoff you are least sure about, the risk you accept, and the first thing you would improve.
+    hints:
+      - Record yourself while you explain one request. You will hear the weak places.

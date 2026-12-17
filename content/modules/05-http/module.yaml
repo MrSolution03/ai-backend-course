@@ -1,0 +1,9 @@
+id: http
+title: Web and HTTP foundations
+summary: What travels between a client and a server, and how to design an API that other people can guess.
+requires: [python]
+outcomes:
+  - Read a raw HTTP request and response
+  - Choose a fitting method and status code
+  - Design resources, pagination and safe retries
+completion: You can explain each line of an HTTP exchange, and say what happens when the same request arrives twice.

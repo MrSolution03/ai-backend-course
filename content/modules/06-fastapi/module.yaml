@@ -1,0 +1,9 @@
+id: fastapi
+title: FastAPI foundations
+summary: Build a real API. Routes, validation, dependencies, errors, and an honest look at async.
+requires: [maintainable-python, http]
+outcomes:
+  - Build and run FastAPI endpoints with validated input
+  - Share work between routes with dependencies
+  - Decide between def and async def, and explain the choice
+completion: Your toolshed API runs on your computer, refuses bad input with useful messages, and you can explain the path of one request through your code.

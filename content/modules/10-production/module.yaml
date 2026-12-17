@@ -1,0 +1,9 @@
+id: production
+title: Production readiness
+summary: Configuration, logs, health checks, timeouts and caching. What a service needs when you are not watching it.
+requires: [fastapi, data, testing]
+outcomes:
+  - Keep configuration and secrets outside the code
+  - Write logs and health checks that answer real questions
+  - Plan for slow and broken dependencies
+completion: You stopped your database while the API was running, and the API answered quickly, honestly, and recovered without a restart.

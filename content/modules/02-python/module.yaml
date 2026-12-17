@@ -1,0 +1,9 @@
+id: python
+title: Python foundations
+summary: Values, collections, functions and errors. Enough Python to read and write every line in the rest of the course.
+requires: [ai-engineering]
+outcomes:
+  - Read and write small Python programs without help
+  - Choose between a list, a dictionary and a set
+  - Read a traceback and find the cause of an error
+completion: You can write a small function from a written rule, test its boundaries, and explain an error message line by line.

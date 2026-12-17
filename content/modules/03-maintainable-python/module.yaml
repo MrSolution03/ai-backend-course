@@ -1,0 +1,9 @@
+id: maintainable-python
+title: Python for maintainable services
+summary: Types, dataclasses, protocols and project setup. The tools that keep a codebase readable after the first month.
+requires: [python]
+outcomes:
+  - Describe data with type hints and dataclasses
+  - Swap one part of a program for another through a protocol
+  - Create a project with an isolated environment, pinned dependencies and automatic checks
+completion: You have a small project on your own computer that another person could install with your instructions alone.

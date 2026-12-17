@@ -1,0 +1,151 @@
+- {term: Acceptance criterion, meaning: "A sentence that says when a requirement is fulfilled, written so that a test could prove it wrong."}
+- {term: AI assistant, meaning: "A program such as ChatGPT that predicts useful text from what it is given. Its answers are proposals."}
+- {term: Alembic, meaning: "The usual migration tool for projects that use SQLAlchemy."}
+- {term: API contract, meaning: "What an API promises: its endpoints, inputs, outputs and errors."}
+- {term: Architecture decision record, meaning: "A short note with the context, the decision, the alternatives and the cost. Also called ADR."}
+- {term: ASGI, meaning: "The standard interface between a Python web server such as Uvicorn and an app such as FastAPI."}
+- {term: Async, meaning: "A way to write code so that one worker can serve others while one task waits."}
+- {term: Authentication, meaning: "Finding out who is calling."}
+- {term: Authorization, meaning: "Deciding whether this caller may do this action on this object."}
+- {term: Backfill, meaning: "Filling a new column with values for rows that already exist."}
+- {term: Background job, meaning: "Work that is done after the response, outside the request."}
+- {term: Backoff, meaning: "Waiting longer after each failed attempt."}
+- {term: Backup, meaning: "A copy of your data in another place. It counts only if you have restored it."}
+- {term: Blocking call, meaning: "A call that keeps the worker busy while it waits, so nobody else is served."}
+- {term: Boolean, meaning: "A value that is either `True` or `False`."}
+- {term: Cache, meaning: "A temporary copy of a result. It saves time and can be out of date."}
+- {term: Class, meaning: "A description of a kind of object: its data and what it can do."}
+- {term: Client, meaning: "The side that sends the request: a browser, an app or another service."}
+- {term: Commit, meaning: "In a database, the moment when a transaction becomes permanent and visible. In Git, a saved change."}
+- {term: Composition, meaning: "Building an object from helpers it contains, instead of inheriting from a parent class."}
+- {term: Constraint, meaning: "In design, a limit you must accept. In a database, a rule that the database enforces."}
+- {term: Container, meaning: "A running instance of an image, separated from other programs on the machine."}
+- {term: Context, meaning: "Everything an assistant can see when it answers: your message, earlier messages and files."}
+- {term: Context manager, meaning: "An object used with `with`, which cleans up at the end, also after an error."}
+- {term: Continuous integration, meaning: "Running all checks automatically on a clean machine for each change. Also called CI."}
+- {term: Coverage, meaning: "The share of lines that ran during the tests. It does not say whether the results were checked."}
+- {term: CSRF, meaning: "Cross-site request forgery. Another website makes your browser send a request to a site where you are signed in."}
+- {term: Dataclass, meaning: "A Python class for data, where the repetitive code is written for you."}
+- {term: Definition of done, meaning: "The list of evidence that a piece of work needs before you call it finished."}
+- {term: Dependency, meaning: "Code from somebody else that your project needs."}
+- {term: Dependency injection, meaning: "A function says what it needs, and the framework provides it."}
+- {term: Dictionary, meaning: "A Python collection that finds a value by its key."}
+- {term: Diff, meaning: "A view of a change, with removed and added lines."}
+- {term: Docker Compose, meaning: "A tool that describes and starts several containers together from one file."}
+- {term: Edge case, meaning: "An unusual but possible situation, such as an empty list or exactly the limit."}
+- {term: Endpoint, meaning: "One method and path of an API, such as `GET /tools`."}
+- {term: Environment variable, meaning: "A named text value that a program receives from outside when it starts."}
+- {term: Event loop, meaning: "The worker in async code that switches between tasks while they wait."}
+- {term: Exception, meaning: "Python's signal that something went wrong. It moves up through the callers until somebody handles it."}
+- {term: Exception handler, meaning: "In FastAPI, a function that turns one kind of error into a response."}
+- {term: Expression, meaning: "A piece of code that has a value, such as `2 + 3` or `days > 14`."}
+- {term: FastAPI, meaning: "A Python framework that connects HTTP requests to functions, using type hints."}
+- {term: Firewall, meaning: "Rules that decide which network traffic may reach a machine."}
+- {term: Fixture, meaning: "Preparation for a test that pytest runs for you."}
+- {term: Float, meaning: "A number with a decimal part. It is not always exact."}
+- {term: Foreign key, meaning: "A column that must contain the id of an existing row in another table."}
+- {term: Function, meaning: "A named piece of work with inputs and a result."}
+- {term: Graceful degradation, meaning: "Keeping the important parts working when a less important part fails."}
+- {term: Hallucination, meaning: "A false statement that an AI model presents as a fact."}
+- {term: Header, meaning: "A line in a request or response that describes the message, such as its content type."}
+- {term: Health check, meaning: "An endpoint or command that says whether a service is running or ready."}
+- {term: HTTP, meaning: "The rules for requests and responses on the web."}
+- {term: Idempotent, meaning: "Doing it twice has the same effect as doing it once."}
+- {term: IDOR, meaning: "Insecure direct object reference. The server uses an id from the client without asking whose it is."}
+- {term: Image, meaning: "A packaged template from which containers are started."}
+- {term: Index, meaning: "A sorted structure that helps the database find rows without reading the whole table."}
+- {term: Integer, meaning: "A whole number."}
+- {term: Integration test, meaning: "A test that uses several real parts together, such as routes, rules and database."}
+- {term: Join, meaning: "A query that puts matching rows of two tables together."}
+- {term: JSON, meaning: "A text format for data that most web APIs use."}
+- {term: Layer, meaning: "A part of a program with one kind of responsibility, such as web, rules or storage."}
+- {term: Least privilege, meaning: "Giving a person or program only the access it needs."}
+- {term: Linter, meaning: "A tool that reads code and points to likely mistakes."}
+- {term: List, meaning: "An ordered Python collection."}
+- {term: Lock, meaning: "Reserving a row so that others must wait before they change it."}
+- {term: Loop, meaning: "Code that repeats, often once for each item in a collection."}
+- {term: Mass assignment, meaning: "A security mistake where a client can set fields it should never control, such as its own role."}
+- {term: Middleware, meaning: "Code that runs around every request."}
+- {term: Migration, meaning: "A small, ordered and recorded change to the database schema."}
+- {term: Milestone, meaning: "A point in a project with a result that can be checked."}
+- {term: Mock, meaning: "A replacement for a real part in a test."}
+- {term: Module, meaning: "A Python file whose names other files can import."}
+- {term: Mutable, meaning: "Can be changed after it was created, like a list."}
+- {term: Non-goal, meaning: "Something you decided not to build now."}
+- {term: Observability, meaning: "How well you can understand the inside of a system from its logs and measurements."}
+- {term: OpenAPI, meaning: "A standard format for the description of an API. FastAPI creates it for you."}
+- {term: ORM, meaning: "Object-relational mapper. A library that maps tables to classes, such as SQLAlchemy."}
+- {term: Package, meaning: "A folder of Python modules. Also the name for something you install."}
+- {term: Pagination, meaning: "Returning a long list in parts."}
+- {term: Parameter, meaning: "A named input of a function."}
+- {term: Password hash, meaning: "A slow, one-way result stored instead of the password."}
+- {term: Path parameter, meaning: "A value inside the path, such as `7` in `/tools/7`."}
+- {term: Personal data, meaning: "Anything about a person who can be identified."}
+- {term: Port, meaning: "A numbered door on a machine. Each network service listens on one."}
+- {term: PostgreSQL, meaning: "A free relational database, used in this course."}
+- {term: Primary key, meaning: "The column that identifies one row forever."}
+- {term: Prompt, meaning: "The text you send to an assistant."}
+- {term: Prompt injection, meaning: "Text from outside, written so that an AI tool treats it as an instruction."}
+- {term: Protocol, meaning: "In Python typing, a list of methods an object must have, whatever its class."}
+- {term: Pydantic, meaning: "The library FastAPI uses to check and convert data."}
+- {term: pytest, meaning: "The usual test tool for Python."}
+- {term: Query parameter, meaning: "A value after the question mark, such as `limit` in `/tools?limit=5`."}
+- {term: Race condition, meaning: "A bug that depends on which of two simultaneous actions is faster."}
+- {term: Rate limiting, meaning: "Allowing only a number of requests in a period of time."}
+- {term: Redaction, meaning: "Removing secrets or personal data from a text before you share it."}
+- {term: Regression test, meaning: "A test that keeps a fixed bug from coming back."}
+- {term: Repository, meaning: "In code, the part that knows how data is stored. In Git, the project with its history."}
+- {term: Request body, meaning: "The data a client sends with a request, often JSON."}
+- {term: Request ID, meaning: "A value that connects all log lines of one request."}
+- {term: Requirement, meaning: "Something the system must do, stated so that it can be checked."}
+- {term: Resource, meaning: "A thing an API works with, named by a path, such as `/tools/7`."}
+- {term: Response model, meaning: "The list of fields that may leave the server."}
+- {term: REST, meaning: "A style for web APIs: paths name things, methods say what to do."}
+- {term: Restore, meaning: "Bringing data back from a backup."}
+- {term: Retention, meaning: "How long and how many old backups you keep."}
+- {term: Retry, meaning: "Trying again after a temporary failure."}
+- {term: Return value, meaning: "What a function gives back to its caller."}
+- {term: Reverse proxy, meaning: "A public program that handles HTTPS and passes requests to your app."}
+- {term: Rollback, meaning: "Undoing a transaction, or going back to the previous version of a service."}
+- {term: Route, meaning: "The connection between a method with a path pattern and a function."}
+- {term: Row, meaning: "One record in a table."}
+- {term: RPO, meaning: "Recovery point objective. How much data you may lose, measured in time."}
+- {term: RTO, meaning: "Recovery time objective. How long a recovery may take."}
+- {term: Runbook, meaning: "Step-by-step instructions for operating a system, written for a tired person."}
+- {term: Salt, meaning: "Random data added to each password before hashing, so that equal passwords look different."}
+- {term: Schema, meaning: "The description of the tables, columns and rules of a database."}
+- {term: Secret, meaning: "A value that gives access, such as a password, key or token."}
+- {term: Semantic versioning, meaning: "Version numbers as major.minor.patch, where a new major version may break your code."}
+- {term: Separation of concerns, meaning: "Giving each part of a program one job and one reason to change."}
+- {term: Server, meaning: "The program or machine that answers requests."}
+- {term: Session, meaning: "The period during which a user is signed in, remembered by the server."}
+- {term: Set, meaning: "A Python collection that keeps each value once."}
+- {term: Side effect, meaning: "Anything a function does besides returning a value, such as printing or saving."}
+- {term: SQL, meaning: "The language for asking and changing data in relational databases."}
+- {term: SQL injection, meaning: "An attack where input becomes part of a query. Parameters prevent it."}
+- {term: SSH, meaning: "The encrypted way to control a server from a terminal."}
+- {term: Status code, meaning: "The number in a response that says what happened, such as 200 or 404."}
+- {term: String, meaning: "Text in a program."}
+- {term: Structured logging, meaning: "Logs with named fields, often JSON, that a computer can filter."}
+- {term: Test, meaning: "A check that a computer can repeat."}
+- {term: Test isolation, meaning: "Each test starts in a known state and does not depend on others."}
+- {term: Test-driven development, meaning: "Writing a failing test first, then the code that makes it pass."}
+- {term: Thread pool, meaning: "A limited group of workers that can wait at the same time."}
+- {term: Threat model, meaning: "A short analysis of what you protect, from whom, and how."}
+- {term: Timeout, meaning: "The longest time you are willing to wait for an answer."}
+- {term: TLS, meaning: "The encryption behind HTTPS."}
+- {term: Token, meaning: "A random or signed value that a client shows to prove something, such as its session."}
+- {term: Traceback, meaning: "Python's report of where an error happened and how the program got there."}
+- {term: Tradeoff, meaning: "Getting something by giving something up."}
+- {term: Transaction, meaning: "A group of changes that are all saved, or not at all."}
+- {term: Type hint, meaning: "A note in the code about the expected type of a value."}
+- {term: Unique constraint, meaning: "A rule that no two rows may have the same value."}
+- {term: Unit test, meaning: "A test of one small piece, such as a function, alone."}
+- {term: User story, meaning: "A sentence that says who wants what, and why."}
+- {term: Validation, meaning: "Checking data at the edge before the rest of the program uses it."}
+- {term: Variable, meaning: "A name for a value."}
+- {term: Vertical slice, meaning: "A small feature that works through all layers."}
+- {term: Virtual environment, meaning: "A folder with the packages of one project, separate from others."}
+- {term: Volume, meaning: "Docker storage that stays when the container is deleted."}
+- {term: VPS, meaning: "Virtual private server. A rented machine on the internet that you manage yourself."}
+- {term: XSS, meaning: "Cross-site scripting. Text from one user runs as code in the browser of another."}

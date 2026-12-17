@@ -1,0 +1,21 @@
+{
+  "lesson": {"checkpoint": {"questions": [{"answer": 1}, {"answer": 0}], "explain": {"rubric": ["a", "b"]}}},
+  "milestone": {"criteria": ["a", "b"]},
+  "complete_lesson": {"exercise_passed": true, "quiz_answers": [1, 0], "explanation": "This explanation is deliberately long enough to pass the minimum length of eighty characters.", "rubric_checks": [0, 1]},
+  "lesson_cases": [
+    {"why": "everything done", "change": {}, "complete": true},
+    {"why": "rubric ticked in another order", "change": {"rubric_checks": [1, 0]}, "complete": true},
+    {"why": "exercise not passed", "change": {"exercise_passed": false}, "complete": false},
+    {"why": "one wrong answer", "change": {"quiz_answers": [1, 1]}, "complete": false},
+    {"why": "one answer missing", "change": {"quiz_answers": [1]}, "complete": false},
+    {"why": "short explanation", "change": {"explanation": "ok"}, "complete": false},
+    {"why": "explanation of spaces", "change": {"explanation": "                                                                                                    "}, "complete": false},
+    {"why": "rubric not compared", "change": {"rubric_checks": [0]}, "complete": false}
+  ],
+  "complete_milestone": {"criteria_checks": [0, 1], "evidence": "The output of the restore check is attached, it took eleven minutes, and the count of rows matched."},
+  "milestone_cases": [
+    {"why": "everything done", "change": {}, "complete": true},
+    {"why": "one criterion open", "change": {"criteria_checks": [1]}, "complete": false},
+    {"why": "no evidence", "change": {"evidence": ""}, "complete": false}
+  ]
+}

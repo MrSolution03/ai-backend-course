@@ -1,0 +1,9 @@
+id: data
+title: Data and persistence
+summary: SQL, PostgreSQL, schema design, transactions and migrations. This is where a service keeps its promises.
+requires: [fastapi, design]
+outcomes:
+  - Write safe queries with joins and parameters
+  - Let the database enforce the rules that must never break
+  - Use transactions and migrations without losing data
+completion: Your toolshed API stores its data in PostgreSQL, and you can show what happens when two people borrow the same tool at the same moment.

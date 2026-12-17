@@ -1,0 +1,9 @@
+id: capstone
+title: Capstone
+summary: Plan, build, test, deploy and operate a complete service of your own. The work itself is on the capstone page.
+requires: [design, testing, security, production, operations]
+outcomes:
+  - Plan a project in slices that each deliver something usable
+  - Build and operate a complete service with evidence at each step
+  - Explain its architecture, tradeoffs and limits to another engineer
+completion: All eight capstone milestones are done, each with evidence that another person could check.
